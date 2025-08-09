@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Raksha Bandhan!</title>
+    <style>
+        /* --- GLOBAL STYLES & SETUP --- */
+        @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;700&display=swap');
+
+        :root {
+            --deep-violet: #2c004d;
+            --navy-blue: #0a043c;
+            --dark-magenta: #8B008B;
+            --magenta: #ff00ff;
+            --cyan: #00ffff;
+            --gold: #ffd700;
+            --orange: #ff8c00;
+            --share-blue: #00BFFF;
+            --dark-bg: #1a1a2e;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            font-family: 'Poppins', 'Segoe UI', 'Roboto', sans-serif;
+            color: #fff;
+            background-color: var(--navy-blue);
+        }
+
+        /* --- KEYFRAME ANIMATIONS --- */
+        @keyframes rainbow-gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes slow-gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes twinkle {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* NEW: Animated Gradient for Cursive Text */
+        @keyframes cursive-gradient-text {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes zoom-in-out {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes pulse-share-button {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px var(--share-blue), 0 0 25px var(--share-blue);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 25px var(--share-blue), 0 0 45px var(--share-blue);
+            }
+        }
+
+        @keyframes neon-glow-text {
+            0% { text-shadow: 0 0 5px var(--cyan), 0 0 10px var(--cyan), 0 0 15px var(--cyan); }
+            50% { text-shadow: 0 0 10px var(--magenta), 0 0 20px var(--magenta), 0 0 30px var(--magenta); }
+            100% { text-shadow: 0 0 5px var(--cyan), 0 0 10px var(--cyan), 0 0 15px var(--cyan); }
+        }
+
+        @keyframes gentle-zoom {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+        
+        @keyframes disco-text {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        @keyframes animated-shadow {
+            0% { filter: drop-shadow(0 0 15px var(--magenta)); }
+            33% { filter: drop-shadow(0 0 15px var(--cyan)); }
+            66% { filter: drop-shadow(0 0 15px var(--gold)); }
+            100% { filter: drop-shadow(0 0 15px var(--magenta)); }
+        }
+        
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes float-down {
+             0% { transform: translateY(-20vh) rotate(0deg); opacity: 1; }
+             100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        @keyframes flicker {
+            0%, 100% { opacity: 1; } 50% { opacity: 0.7; }
+        }
+
+        @keyframes hand-bounce {
+            0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); }
+        }
+
+        @keyframes dual-glow-bg {
+            0% { background: radial-gradient(circle, rgba(255,0,255,0.2) 0%, rgba(0,0,0,0) 70%); }
+            50% { background: radial-gradient(circle, rgba(0,255,255,0.2) 0%, rgba(0,0,0,0) 70%); }
+            100% { background: radial-gradient(circle, rgba(255,0,255,0.2) 0%, rgba(0,0,0,0) 70%); }
+        }
+
+        @keyframes blink-light {
+            0%, 100% { opacity: 1; } 50% { opacity: 0.8; }
+        }
+
+        /* --- INITIAL LANDING SCREEN --- */
+        #landing-screen {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; padding: 20px;
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%; animation: rainbow-gradient 15s ease infinite;
+            transition: opacity 1.5s ease-out; z-index: 100;
+        }
+        #landing-screen h1 {
+            font-size: clamp(2rem, 8vw, 4rem); font-weight: 700;
+            text-shadow: 0 0 10px rgba(0,0,0,0.3); animation: zoom-in-out 5s ease-in-out infinite;
+        }
+        #reveal-button {
+            margin-top: 30px; padding: 15px 30px; font-size: clamp(1rem, 4vw, 1.5rem);
+            font-weight: bold; color: #fff; background-color: transparent;
+            border: 3px solid #fff; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 0 15px #fff, 0 0 25px var(--magenta), 0 0 35px var(--cyan);
+            transition: all 0.3s ease; text-transform: uppercase;
+        }
+        #reveal-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 25px #fff, 0 0 45px var(--magenta), 0 0 55px var(--cyan);
+        }
+
+        /* --- MAIN CELEBRATION PAGE --- */
+        #celebration-screen {
+            position: relative; width: 100%; min-height: 100vh; height: auto;
+            display: none; flex-direction: column; justify-content: center; align-items: center;
+            padding: 80px 15px 30px 15px; 
+            background: linear-gradient(160deg, var(--deep-violet), var(--navy-blue), var(--dark-magenta));
+            background-size: 200% 200%;
+            animation: slow-gradient-shift 25s ease infinite;
+            opacity: 0; transition: opacity 1.5s ease-in; z-index: 1;
+        }
+        
+        #stars-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; z-index: 0;
+        }
+        .stars { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: transparent; }
+        #stars1 { animation: twinkle 10s alternate infinite; box-shadow: 5vw 83vh 1px #FFF, 2vw 61vh 1px #FFF, 80vw 2vh 1px #FFF, 2vw 74vh 1px #FFF, 50vw 8vh 1px #FFF, 89vw 9vh 1px #FFF, 6vw 42vh 1px #FFF, 5vw 4vh 1px #FFF, 76vw 86vh 1px #FFF, 34vw 9vh 1px #FFF, 92vw 55vh 1px #FFF, 77vw 55vh 1px #FFF, 4vw 75vh 1px #FFF, 23vw 40vh 1px #FFF, 34vw 90vh 1px #FFF; }
+        #stars2 { animation: twinkle 15s alternate infinite; animation-delay: 2s; box-shadow: 57vw 3vh 2px #FFF, 63vw 22vh 2px #FFF, 1vw 54vh 2px #FFF, 2vw 9vh 2px #FFF, 91vw 12vh 2px #FFF, 23vw 95vh 2px #FFF, 6vw 60vh 2px #FFF, 7vw 36vh 2px #FFF, 80vw 87vh 2px #FFF, 40vw 31vh 2px #FFF, 17vw 52vh 2px #FFF, 95vw 71vh 2px #FFF; }
+        #stars3 { animation: twinkle 20s alternate infinite; animation-delay: 4s; box-shadow: 7vw 41vh 3px #FFF, 91vw 1vh 3px #FFF, 3vw 10vh 3px #FFF, 92vw 14vh 3px #FFF, 58vw 98vh 3px #FFF, 71vw 60vh 3px #FFF, 49vw 26vh 3px #FFF, 24vw 36vh 3px #FFF; }
+
+        .content-wrapper {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; width: 100%; max-width: 800px; gap: 15px; z-index: 10;
+        }
+        
+        #rakhi-title-container { position: relative; padding: 10px; animation: dual-glow-bg 6s infinite ease-in-out; border-radius: 20px; }
+        #rakhi-title { font-size: clamp(2rem, 10vw, 4.5rem); font-weight: bold; background: linear-gradient(270deg, var(--magenta), var(--cyan), var(--gold), var(--magenta)); background-size: 400% 400%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: disco-text 6s ease infinite, blink-light 2s infinite ease-in-out; }
+        #rakhi-image { max-width: 90%; width: 250px; height: auto; border-radius: 25px; animation: pulse 4s infinite ease-in-out, animated-shadow 6s infinite linear; opacity: 0.9; }
+        
+        #greeting-container {
+            position: relative; padding: 15px;
+            background: radial-gradient(circle, rgba(255, 215, 0, 0.15) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 15px;
+        }
+        
+        #greeting-message {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 6vw, 3rem);
+            line-height: 1.4;
+            color: #e0e0e0; 
+        }
+        #greeting-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8em;
+            font-weight: bold; 
+            display: inline-block;
+            animation: neon-glow-text 4s infinite alternate, blink-light 2.5s infinite, gentle-zoom 5s infinite;
+        }
+        
+        /* MODIFIED: Styling for the custom message with animated gradient */
+        #greeting-custom-message {
+            display: block;
+            margin-top: 5px;
+            background: linear-gradient(90deg, var(--gold), var(--orange), var(--magenta), var(--gold));
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.8); /* Brighter glow */
+            animation: cursive-gradient-text 8s linear infinite;
+        }
+        
+        .input-form { display: flex; flex-direction: column; gap: 10px; width: 90%; max-width: 400px; margin-top: 10px; }
+        .input-field { width: 100%; padding: 12px; background-color: var(--dark-bg); border: 2px solid var(--cyan); border-radius: 10px; color: #fff; font-size: 1rem; box-shadow: 0 0 10px var(--cyan); transition: all 0.3s ease; }
+        .input-field::placeholder { color: #aaa; }
+        .input-field:focus { outline: none; box-shadow: 0 0 15px var(--cyan), 0 0 25px var(--cyan); border-color: var(--gold); }
+        
+        .button-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 15px; margin-top: 10px; }
+        .gift-button { padding: 12px 25px; font-size: 1rem; font-weight: bold; border-radius: 50px; cursor: pointer; text-decoration: none; transition: all 0.3s ease; display: inline-flex; align-items: center; justify-content: center; gap: 8px; background: linear-gradient(45deg, var(--gold), var(--orange)); color: var(--deep-violet); border: none; box-shadow: 0 0 15px var(--gold), 0 0 25px var(--gold); animation: pulse 3s infinite; }
+        .gift-button .hand-icon { display: inline-block; animation: hand-bounce 1s infinite; }
+        .gift-button:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--gold), 0 0 40px var(--gold); }
+
+        #whatsapp-share-button { position: fixed; top: 20px; right: 20px; width: 60px; height: 60px; background-color: var(--share-blue); border-radius: 50%; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 99; cursor: pointer; animation: pulse-share-button 2.5s infinite ease-in-out; transition: transform 0.3s ease; }
+        #whatsapp-share-button:hover { animation-play-state: paused; transform: scale(1.15); }
+        #whatsapp-share-button svg { width: 28px; height: 28px; fill: #fff; }
+
+        #music-reactive-canvas, .falling-item, .balloon { position: fixed; pointer-events: none; }
+        #music-reactive-canvas { top: 0; left: 0; width: 100%; height: 100%; z-index: 5; }
+        .falling-item { top: -10vh; font-size: 1.5rem; animation-name: fall; animation-timing-function: linear; animation-iteration-count: 1; z-index: 6; opacity: 0.9; }
+        .balloon { bottom: -20vh; z-index: 4; animation-name: float-down; animation-timing-function: ease-in-out; animation-iteration-count: 1; animation-direction: reverse; animation-play-state: running; opacity: 0.8; filter: drop-shadow(0 0 10px currentColor); }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" src="rakhi.mp3" loop></audio>
+
+    <div id="landing-screen">
+        <h1>Special Raksha Bandhan<br>message waiting for you</h1>
+        <button id="reveal-button">Click to Reveal</button>
+    </div>
+
+    <div id="celebration-screen">
+        <div id="stars-container">
+            <div id="stars1" class="stars"></div>
+            <div id="stars2" class="stars"></div>
+            <div id="stars3" class="stars"></div>
+        </div>
+        <a id="whatsapp-share-button" href="#" target="_blank" title="Share this message">
+            <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92-1.31-2.92-2.92-2.92z"></path></svg>
+        </a>
+        <canvas id="music-reactive-canvas"></canvas>
+        <div id="falling-items-container"></div>
+        <div id="balloon-container"></div>
+        <div class="content-wrapper">
+            <div id="rakhi-title-container">
+                <h1 id="rakhi-title">Happy Raksha Bandhan</h1>
+            </div>
+            <img id="rakhi-image" src="rakhi.gif" alt="Animated Rakhi">
+            <div id="greeting-container">
+                <p id="greeting-message">
+                    <span id="greeting-name">Someone</span> ki taraf se:
+                    <span id="greeting-custom-message">aapko Raksha Bandhan ki bahut bahut badhai</span>
+                </p>
+            </div>
+            <div class="input-form">
+                <input type="text" id="name-input" class="input-field" placeholder="Enter your name">
+                <textarea id="message-input" class="input-field" rows="2" placeholder="Type your message"></textarea>
+            </div>
+            <div class="button-container">
+                <!-- 🔥🔥 PASTE YOUR AMAZON AFFILIATE LINK BELOW 🔥🔥 -->
+                <a href="YOUR_AFFILIATE_LINK" target="_blank" class="gift-button">
+                    🎁 Special Rakhi Gifts <span class="hand-icon">👇</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const landingScreen = document.getElementById('landing-screen');
+        const revealButton = document.getElementById('reveal-button');
+        const celebrationScreen = document.getElementById('celebration-screen');
+        const bgMusic = document.getElementById('bg-music');
+        const nameInput = document.getElementById('name-input');
+        const messageInput = document.getElementById('message-input');
+        const greetingName = document.getElementById('greeting-name');
+        const greetingCustomMessage = document.getElementById('greeting-custom-message');
+        const whatsappShareButton = document.getElementById('whatsapp-share-button');
+        const canvas = document.getElementById('music-reactive-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let audioContext, analyser, source, dataArray;
+        let currentName = 'Someone';
+        let currentMessage = 'aapko Raksha Bandhan ki bahut bahut badhai';
+
+        const processUrlParams = () => {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('name');
+            const msg = params.get('msg');
+            if (name) { currentName = decodeURIComponent(name.replace(/\+/g, ' ')); }
+            if (msg) { currentMessage = decodeURIComponent(msg.replace(/\+/g, ' ')); }
+            updateGreeting();
+            updateInputs();
+            updateShareLink();
+        };
+
+        const updateGreeting = () => {
+            greetingName.textContent = currentName;
+            greetingCustomMessage.textContent = currentMessage;
+        };
+        
+        const updateInputs = () => {
+            nameInput.value = currentName === 'Someone' ? '' : currentName;
+            messageInput.value = currentMessage === 'aapko Raksha Bandhan ki bahut bahut badhai' ? '' : currentMessage;
+        };
+
+        const updateShareLink = () => {
+            const pageUrl = `${window.location.origin}${window.location.pathname}?name=${encodeURIComponent(currentName)}&msg=${encodeURIComponent(currentMessage)}`;
+            const whatsappMessage = `*${currentName}* ki taraf se ek special Raksha Bandhan message aapke liye! 🎁\n\n_"${currentMessage}"_\n\nClick to see the full celebration: ${pageUrl}`;
+            whatsappShareButton.href = `https://api.whatsapp.com/send?text=${encodeURIComponent(whatsappMessage)}`;
+        };
+        
+        const revealCelebration = () => {
+            landingScreen.style.opacity = '0';
+            setTimeout(() => { landingScreen.style.display = 'none'; }, 1500);
+            celebrationScreen.style.display = 'flex';
+            setTimeout(() => { celebrationScreen.style.opacity = '1'; }, 100);
+            bgMusic.play().catch(e => console.error("Audio playback failed:", e));
+            setupMusicReactiveFx();
+            startFallingItems();
+            startBalloons();
+        };
+
+        revealButton.addEventListener('click', revealCelebration);
+        nameInput.addEventListener('input', (e) => {
+            currentName = e.target.value.trim() || 'Someone';
+            updateGreeting();
+            updateShareLink();
+        });
+        messageInput.addEventListener('input', (e) => {
+            currentMessage = e.target.value.trim() || 'aapko Raksha Bandhan ki bahut bahut badhai';
+            updateGreeting();
+            updateShareLink();
+        });
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+        
+        function setupMusicReactiveFx() {
+            if (window.AudioContext || window.webkitAudioContext) {
+                 if (!audioContext) { 
+                    try {
+                        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        analyser = audioContext.createAnalyser();
+                        source = audioContext.createMediaElementSource(bgMusic);
+                        source.connect(analyser);
+                        analyser.connect(audioContext.destination);
+                        analyser.fftSize = 128;
+                        const bufferLength = analyser.frequencyBinCount;
+                        dataArray = new Uint8Array(bufferLength);
+                        animateParticles();
+                    } catch (e) {
+                         console.warn("Web Audio API could not be initialized.", e);
+                         return;
+                    }
+                }
+            } else { console.warn("Web Audio API not supported."); return; }
+
+            const particles = [];
+            const colors = [ '255,0,255', '0,255,255', '255,215,0' ];
+            function createParticle(x, y, intensity) {
+                const size = Math.random() * 2 + intensity * 0.1;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const speedX = (Math.random() - 0.5) * 4;
+                const speedY = (Math.random() - 0.5) * 4;
+                const life = 50 + Math.random() * 50;
+                particles.push({ x, y, size, color, speedX, speedY, life, initialLife: life });
+            }
+            function animateParticles() {
+                if(analyser) {
+                    analyser.getByteFrequencyData(dataArray);
+                    let bass = 0;
+                    for(let i = 0; i < 10; i++) { bass += dataArray[i]; }
+                    bass /= 10;
+                    if (bass > 150) {
+                        const burstCount = Math.floor((bass - 150) / 20);
+                        for (let i = 0; i < burstCount; i++) {
+                            const x = Math.random() * canvas.width;
+                            const y = Math.random() * canvas.height;
+                            createParticle(x, y, bass);
+                        }
+                    }
+                }
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+                    p.x += p.speedX; p.y += p.speedY; p.life--; p.speedY += 0.05;
+                    if (p.life <= 0) {
+                        particles.splice(i, 1);
+                    } else {
+                        ctx.beginPath();
+                        ctx.fillStyle = `rgba(${p.color}, ${p.life / p.initialLife})`;
+                        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+                requestAnimationFrame(animateParticles);
+            }
+        }
+        
+        function startFallingItems() {
+            const container = document.getElementById('falling-items-container');
+            const items = ['🌸', '💖', '🌼', '🌺', '🌷', '✨', '🌟'];
+            setInterval(() => {
+                const item = document.createElement('div');
+                item.classList.add('falling-item');
+                item.style.left = `${Math.random() * 100}vw`;
+                item.style.animationDuration = `${Math.random() * 5 + 8}s`;
+                item.style.fontSize = `${Math.random() * 1 + 1}rem`;
+                item.style.transform = `rotate(${Math.random() * 360}deg)`;
+                item.innerText = items[Math.floor(Math.random() * items.length)];
+                container.appendChild(item);
+                setTimeout(() => item.remove(), 13000);
+            }, 800);
+        }
+        
+        function startBalloons() {
+            const container = document.getElementById('balloon-container');
+            const colors = [ 'var(--magenta)', 'var(--cyan)', 'var(--gold)'];
+            setInterval(() => {
+                const balloon = document.createElement('div');
+                balloon.classList.add('balloon');
+                balloon.innerText = '🎈';
+                balloon.style.left = `${Math.random() * 90}vw`;
+                balloon.style.animationDuration = `${Math.random() * 10 + 15}s`;
+                balloon.style.fontSize = `${Math.random() * 2 + 1.5}rem`;
+                balloon.style.color = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(balloon);
+                setTimeout(() => balloon.remove(), 25000);
+            }, 2500);
+        }
+
+        processUrlParams();
+    });
+    </script>
+
+</body>
+</html>
